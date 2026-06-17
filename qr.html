@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRCraft Pro — Sameeul Khondokar Jisan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --surface: #101018;
+  --surface2: #181828;
+  --border: rgba(255,255,255,0.07);
+  --text: #eeeeff;
+  --muted: rgba(238,238,255,0.4);
+  --accent: #00e5ff;
+  --accent2: #ff4d6d;
+  --gold: #ffd166;
+  --r: 14px;
+}
+.light {
+  --bg: #f0f0fa;
+  --surface: #ffffff;
+  --surface2: #f5f5fc;
+  --border: rgba(0,0,0,0.07);
+  --text: #0e0e1a;
+  --muted: rgba(14,14,26,0.45);
+  --accent: #5500dd;
+  --accent2: #e63950;
+  --gold: #c47800;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden;transition:background .35s,color .35s;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 15% 10%,rgba(0,229,255,.05) 0,transparent 60%),radial-gradient(ellipse 60% 50% at 85% 85%,rgba(85,0,221,.06) 0,transparent 60%);pointer-events:none;z-index:0;}
+.app{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 18px;}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;animation:slideDown .6s cubic-bezier(.22,1,.36,1);}
+@keyframes slideDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.profile{display:flex;align-items:center;gap:16px;}
+.ring{position:relative;width:62px;height:62px;flex-shrink:0;}
+.ring::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--gold),var(--accent));animation:spin 4s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);}
+.profile-info h1{font-size:17px;font-weight:800;letter-spacing:-.4px;}
+.subtitle{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.badge{background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:7px 15px;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);}
+.badge span{color:var(--accent);font-weight:700;}
+.theme-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:30px;padding:7px 16px;cursor:pointer;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;transition:.2s;letter-spacing:.5px;}
+.theme-btn:hover{background:var(--accent);color:#000;border-color:var(--accent);}
+
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:5px;margin-bottom:22px;animation:fadeUp .6s .1s cubic-bezier(.22,1,.36,1) both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.tab-btn{flex:1;background:transparent;border:none;color:var(--muted);padding:11px 6px;border-radius:9px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;transition:.22s;letter-spacing:.3px;}
+.tab-btn.active{background:var(--accent);color:#000;}
+.tab-btn:not(.active):hover{background:var(--surface2);color:var(--text);}
+.tab-panel{display:none;animation:fadeUp .35s cubic-bezier(.22,1,.36,1);}
+.tab-panel.active{display:block;}
+
+/* GRID */
+.create-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;}
+@media(max-width:800px){.create-grid{grid-template-columns:1fr;}}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:16px;}
+.card:last-child{margin-bottom:0;}
+.card-label{font-size:10px;font-family:'Space Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+
+/* INPUTS */
+input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],textarea,select{
+  background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:'Syne',sans-serif;font-size:13px;padding:11px 14px;
+  outline:none;transition:border-color .2s;width:100%;}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);}
+textarea{resize:vertical;min-height:76px;}
+select option{background:var(--surface);}
+
+/* TYPE CHIPS */
+.type-strip{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.type-chip{padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:11px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;transition:.18s;}
+.type-chip.active{background:var(--accent);color:#000;border-color:var(--accent);}
+.type-chip:not(.active):hover{color:var(--text);border-color:var(--muted);}
+
+/* TEMPLATE FORMS */
+.tform{display:none;flex-direction:column;gap:9px;}
+.tform.active{display:flex;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.gen-btn{background:var(--accent);color:#000;border:none;border-radius:10px;padding:11px 18px;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:.22s;white-space:nowrap;letter-spacing:.3px;}
+.gen-btn:hover{transform:scale(1.04);box-shadow:0 0 22px rgba(0,229,255,.35);}
+.input-row{display:flex;gap:9px;}
+
+/* STYLE GRID */
+.section-lbl{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:9px;text-transform:uppercase;letter-spacing:.8px;}
+.style-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:18px;}
+.sopt{border:1.5px solid var(--border);border-radius:9px;padding:8px 5px;cursor:pointer;text-align:center;transition:.18s;background:var(--surface2);}
+.sopt.active{border-color:var(--accent);background:rgba(0,229,255,.08);}
+.sopt:not(.active):hover{border-color:var(--muted);}
+.sopt svg{width:26px;height:26px;color:var(--text);display:block;margin:0 auto 4px;}
+.sopt .sl{font-size:9px;color:var(--muted);font-family:'Space Mono',monospace;}
+
+/* SLIDER */
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+input[type=range]{flex:1;-webkit-appearance:none;height:3px;border-radius:3px;background:var(--border);outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg);box-shadow:0 0 8px var(--accent);}
+.sv{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);min-width:48px;text-align:right;}
+
+/* COLORS */
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px;}
+.cfield{display:flex;align-items:center;gap:9px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 12px;}
+.cfield label{font-size:11px;color:var(--muted);flex:1;}
+input[type=color]{width:30px;height:30px;border:none;border-radius:6px;cursor:pointer;padding:0;background:none;}
+
+/* TOGGLE */
+.trow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;}
+.tsw{position:relative;width:42px;height:23px;}
+.tsw input{opacity:0;width:0;height:0;}
+.tslider{position:absolute;inset:0;background:var(--border);border-radius:23px;cursor:pointer;transition:.28s;}
+.tslider::before{content:'';position:absolute;width:17px;height:17px;left:3px;top:3px;background:white;border-radius:50%;transition:.28s;}
+input:checked+.tslider{background:var(--accent);}
+input:checked+.tslider::before{transform:translateX(19px);}
+
+/* EC */
+.ec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px;}
+.ecopt{text-align:center;padding:8px 3px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:.18s;background:var(--surface2);}
+.ecopt.active{border-color:var(--accent);background:rgba(0,229,255,.08);}
+.ecopt:not(.active):hover{border-color:var(--muted);}
+.ecl{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--accent);}
+.ecp{font-size:9px;color:var(--muted);}
+
+/* LOGO UPLOAD */
+.logo-drop{border:1.5px dashed var(--border);border-radius:9px;padding:14px;text-align:center;cursor:pointer;transition:.18s;position:relative;}
+.logo-drop:hover{border-color:var(--accent);}
+.logo-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.logo-drop p{font-size:11px;color:var(--muted);}
+
+/* PREVIEW */
+.preview-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;align-items:center;gap:18px;position:sticky;top:20px;}
+.qr-wrap{background:white;border-radius:12px;padding:14px;box-shadow:0 8px 40px rgba(0,0,0,.25);transition:.3s;}
+.qr-ph{width:264px;height:264px;border:2px dashed var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:12px;}
+#qrCanvas{display:none;border-radius:6px;}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;}
+.abtn{padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:'Syne',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:5px;letter-spacing:.3px;}
+.abtn:hover{border-color:var(--accent);color:var(--accent);}
+.abtn.prim{background:var(--accent);color:#000;border-color:var(--accent);}
+.abtn.prim:hover{box-shadow:0 0 20px rgba(0,229,255,.35);transform:scale(1.03);}
+.qr-meta{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-align:center;}
+
+/* SCANNER */
+.scan-wrap{max-width:580px;margin:0 auto;}
+.vid-box{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:16px;display:none;}
+#scanVideo{width:100%;height:100%;object-fit:cover;}
+#scanCanvas{display:none;}
+.scan-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.scan-fr{width:190px;height:190px;border:3px solid var(--accent);border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);position:relative;animation:sglw 2s ease-in-out infinite;}
+@keyframes sglw{0%,100%{box-shadow:0 0 0 9999px rgba(0,0,0,.45),0 0 18px rgba(0,229,255,.2)}50%{box-shadow:0 0 0 9999px rgba(0,0,0,.45),0 0 36px rgba(0,229,255,.7)}}
+.scan-ln{position:absolute;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--accent),transparent);animation:sline 2s ease-in-out infinite;}
+@keyframes sline{from{top:0}to{top:100%}}
+.scan-res{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:10px;display:none;}
+.scan-res.ok{border-color:#00c853;}
+.scan-btns{display:flex;gap:10px;justify-content:center;margin-bottom:14px;}
+
+/* HISTORY */
+.hist-hdr{display:flex;gap:10px;margin-bottom:18px;align-items:center;}
+.hist-hdr input{flex:1;}
+.hist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px;}
+.hcard{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;transition:.2s;position:relative;overflow:hidden;}
+.hcard:hover{border-color:var(--accent);transform:translateY(-2px);}
+.hcard img{width:100%;border-radius:6px;margin-bottom:8px;background:white;padding:3px;}
+.htxt{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px;}
+.htime{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);}
+.hdel{position:absolute;top:8px;right:8px;background:rgba(255,77,109,.15);border:none;border-radius:50%;width:22px;height:22px;color:var(--accent2);cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;opacity:0;transition:.18s;}
+.hcard:hover .hdel{opacity:1;}
+.hempty{text-align:center;padding:60px 20px;color:var(--muted);}
+
+/* TEMPLATES */
+.tmpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:20px;}
+.tcard{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:18px 12px;text-align:center;cursor:pointer;transition:.2s;}
+.tcard:hover,.tcard.active{border-color:var(--accent);}
+.tcard.active{background:rgba(0,229,255,.07);}
+.ticon{font-size:26px;margin-bottom:7px;}
+.tname{font-size:11px;font-weight:700;}
+#tmplArea{display:none;border-top:1px solid var(--border);padding-top:18px;margin-top:4px;}
+#tmplFields{display:flex;flex-direction:column;gap:9px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:11px 22px;font-size:12px;font-weight:700;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.22,1,.36,1);z-index:9999;letter-spacing:.3px;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.ok{border-color:#00c853;color:#00c853;}
+.toast.err{border-color:var(--accent2);color:var(--accent2);}
+
+/* SHARED UTILS */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--surface);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+@media(max-width:560px){
+  .tabs{overflow-x:auto;}.tab-btn{font-size:10px;padding:9px 5px;}
+  .hdr-right .badge{display:none;}
+  .frow{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="profile">
+      <div class="ring"><img src="jisan.jpg" alt="Jisan"></div>
+      <div class="profile-info">
+        <h1>Sameeul Khondokar Jisan</h1>
+        <div class="subtitle">QRCraft Pro · Studio</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="badge">Total: <span id="totalCount">0</span></div>
+      <button class="theme-btn" onclick="toggleTheme()">☀ / ☾</button>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('create',this)">⚡ Create</button>
+    <button class="tab-btn" onclick="switchTab('scan',this)">📷 Scan</button>
+    <button class="tab-btn" onclick="switchTab('history',this)">📋 History</button>
+    <button class="tab-btn" onclick="switchTab('templates',this)">🧩 Templates</button>
+  </nav>
+
+  <!-- ═══════════ CREATE ═══════════ -->
+  <div id="tab-create" class="tab-panel active">
+    <div class="create-grid">
+
+      <!-- LEFT -->
+      <div>
+        <!-- INPUT DATA -->
+        <div class="card">
+          <div class="card-label">Input Data</div>
+          <div class="type-strip">
+            <button class="type-chip active" data-type="url" onclick="setType('url',this)">🔗 URL</button>
+            <button class="type-chip" data-type="text" onclick="setType('text',this)">📝 Text</button>
+            <button class="type-chip" data-type="wifi" onclick="setType('wifi',this)">📶 WiFi</button>
+            <button class="type-chip" data-type="vcard" onclick="setType('vcard',this)">👤 vCard</button>
+            <button class="type-chip" data-type="email" onclick="setType('email',this)">📧 Email</button>
+            <button class="type-chip" data-type="sms" onclick="setType('sms',this)">💬 SMS</button>
+            <button class="type-chip" data-type="geo" onclick="setType('geo',this)">📍 Geo</button>
+          </div>
+
+          <div class="tform active" id="form-url">
+            <div class="input-row">
+              <input type="text" id="urlInput" placeholder="https://example.com" onkeydown="if(event.key==='Enter')generateQR()">
+              <button class="gen-btn" onclick="generateQR()">Generate</button>
+            </div>
+          </div>
+
+          <div class="tform" id="form-text">
+            <div class="input-row">
+              <input type="text" id="textInput" placeholder="Enter any text..." onkeydown="if(event.key==='Enter')generateQR()">
+              <button class="gen-btn" onclick="generateQR()">Generate</button>
+            </div>
+          </div>
+
+          <div class="tform" id="form-wifi">
+            <input type="text" id="wSSID" placeholder="Network name (SSID)">
+            <div class="frow">
+              <input type="password" id="wPass" placeholder="Password">
+              <select id="wEnc"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="">Open</option></select>
+            </div>
+            <button class="gen-btn" onclick="generateQR()">Generate WiFi QR</button>
+          </div>
+
+          <div class="tform" id="form-vcard">
+            <div class="frow">
+              <input type="text" id="vcName" placeholder="Full Name">
+              <input type="tel" id="vcPhone" placeholder="Phone">
+            </div>
+            <div class="frow">
+              <input type="email" id="vcEmail" placeholder="Email">
+              <input type="text" id="vcOrg" placeholder="Organization">
+            </div>
+            <input type="text" id="vcUrl" placeholder="Website URL">
+            <input type="text" id="vcAddr" placeholder="Address">
+            <button class="gen-btn" onclick="generateQR()">Generate vCard QR</button>
+          </div>
+
+          <div class="tform" id="form-email">
+            <input type="email" id="emTo" placeholder="To: email@example.com">
+            <input type="text" id="emSubj" placeholder="Subject">
+            <textarea id="emBody" placeholder="Email body..."></textarea>
+            <button class="gen-btn" onclick="generateQR()">Generate Email QR</button>
+          </div>
+
+          <div class="tform" id="form-sms">
+            <input type="tel" id="smsNum" placeholder="+880 1X XX XXX XXX">
+            <textarea id="smsMsg" placeholder="Message..."></textarea>
+            <button class="gen-btn" onclick="generateQR()">Generate SMS QR</button>
+          </div>
+
+          <div class="tform" id="form-geo">
+            <div class="frow">
+              <input type="number" id="gLat" placeholder="Latitude (23.8103)">
+              <input type="number" id="gLng" placeholder="Longitude (90.4125)">
+            </div>
+            <input type="text" id="gLabel" placeholder="Label (optional)">
+            <button class="gen-btn" onclick="generateQR()">Generate Map QR</button>
+          </div>
+        </div>
+
+        <!-- CUSTOMIZE -->
+        <div class="card">
+          <div class="card-label">Customization</div>
+
+          <div class="section-lbl">Dot Style</div>
+          <div class="style-grid">
+            <div class="sopt active" data-style="square" onclick="setStyle(this)">
+              <svg viewBox="0 0 28 28" fill="currentColor"><rect x="3" y="3" width="9" height="9"/><rect x="16" y="3" width="9" height="9"/><rect x="3" y="16" width="9" height="9"/><rect x="16" y="16" width="9" height="9"/></svg>
+              <div class="sl">Square</div>
+            </div>
+            <div class="sopt" data-style="rounded" onclick="setStyle(this)">
+              <svg viewBox="0 0 28 28" fill="currentColor"><rect x="3" y="3" width="9" height="9" rx="2.5"/><rect x="16" y="3" width="9" height="9" rx="2.5"/><rect x="3" y="16" width="9" height="9" rx="2.5"/><rect x="16" y="16" width="9" height="9" rx="2.5"/></svg>
+              <div class="sl">Rounded</div>
+            </div>
+            <div class="sopt" data-style="dots" onclick="setStyle(this)">
+              <svg viewBox="0 0 28 28" fill="currentColor"><circle cx="7.5" cy="7.5" r="4.5"/><circle cx="20.5" cy="7.5" r="4.5"/><circle cx="7.5" cy="20.5" r="4.5"/><circle cx="20.5" cy="20.5" r="4.5"/></svg>
+              <div class="sl">Dots</div>
+            </div>
+            <div class="sopt" data-style="classy" onclick="setStyle(this)">
+              <svg viewBox="0 0 28 28" fill="currentColor"><rect x="2" y="2" width="11" height="11" rx="3"/><circle cx="20.5" cy="7.5" r="4"/><circle cx="7.5" cy="20.5" r="4"/><circle cx="20.5" cy="20.5" r="2.5"/></svg>
+              <div class="sl">Classy</div>
+            </div>
+          </div>
+
+          <div class="section-lbl">Size</div>
+          <div class="slider-row">
+            <input type="range" id="szSlider" min="150" max="500" value="280" oninput="document.getElementById('szDisp').textContent=this.value+'px'">
+            <div class="sv" id="szDisp">280px</div>
+          </div>
+
+          <div class="section-lbl">Colors</div>
+          <div class="color-row">
+            <div class="cfield"><label>Foreground</label><input type="color" id="fgC" value="#000000"></div>
+            <div class="cfield"><label>Background</label><input type="color" id="bgC" value="#ffffff"></div>
+          </div>
+          <div class="trow">
+            <span style="font-size:12px;">Gradient Mode</span>
+            <label class="tsw"><input type="checkbox" id="gradOn" onchange="document.getElementById('gradWrap').style.display=this.checked?'block':'none'"><span class="tslider"></span></label>
+          </div>
+          <div id="gradWrap" style="display:none;margin-top:8px;">
+            <div class="cfield"><label>Gradient End Color</label><input type="color" id="gradC2" value="#9f7aea"></div>
+          </div>
+
+          <div class="section-lbl" style="margin-top:16px;">Error Correction</div>
+          <div class="ec-grid">
+            <div class="ecopt" data-ec="L" onclick="setEC(this)"><div class="ecl">L</div><div class="ecp">7%</div></div>
+            <div class="ecopt active" data-ec="M" onclick="setEC(this)"><div class="ecl">M</div><div class="ecp">15%</div></div>
+            <div class="ecopt" data-ec="Q" onclick="setEC(this)"><div class="ecl">Q</div><div class="ecp">25%</div></div>
+            <div class="ecopt" data-ec="H" onclick="setEC(this)"><div class="ecl">H</div><div class="ecp">30%</div></div>
+          </div>
+
+          <div class="section-lbl">Logo Overlay</div>
+          <div class="logo-drop" id="logoDrop">
+            <input type="file" id="logoFile" accept="image/*" onchange="handleLogo(this)">
+            <p id="logoLbl">📁 Click or drag to upload logo</p>
+          </div>
+          <button class="abtn" style="margin-top:8px;width:auto;padding:7px 14px;font-size:11px;" onclick="clearLogo()">✕ Remove Logo</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: PREVIEW -->
+      <div>
+        <div class="preview-card">
+          <div class="card-label">Live Preview</div>
+          <div class="qr-wrap" id="qrWrap">
+            <div class="qr-ph" id="qrPh">
+              <div style="font-size:36px;">⚡</div>
+              <div>Enter data &amp; press Generate</div>
+            </div>
+            <canvas id="qrCanvas"></canvas>
+          </div>
+          <div class="act-grid" id="actGrid" style="display:none;">
+            <button class="abtn prim" onclick="dlPNG()">⬇ PNG</button>
+            <button class="abtn" onclick="dlSVG()">⬇ SVG</button>
+            <button class="abtn" onclick="copyImg()">📋 Copy</button>
+            <button class="abtn" onclick="shareQR()">🔗 Share</button>
+          </div>
+          <div class="qr-meta" id="qrMeta" style="display:none;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ SCAN ═══════════ -->
+  <div id="tab-scan" class="tab-panel">
+    <div class="scan-wrap">
+      <div class="card">
+        <div class="card-label">QR Code Scanner</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Point your camera at a QR code to instantly decode it.</p>
+        <div class="scan-btns">
+          <button class="gen-btn" onclick="startScan()">▶ Start Camera</button>
+          <button class="abtn" onclick="stopScan()">⏹ Stop</button>
+        </div>
+        <div class="vid-box" id="vidBox">
+          <video id="scanVideo" playsinline autoplay muted></video>
+          <canvas id="scanCanvas"></canvas>
+          <div class="scan-ov"><div class="scan-fr"><div class="scan-ln"></div></div></div>
+        </div>
+        <div class="scan-res" id="scanRes">
+          <div style="font-size:9px;font-family:'Space Mono',monospace;color:var(--muted);margin-bottom:7px;">DECODED RESULT</div>
+          <div id="scanTxt" style="font-size:14px;word-break:break-all;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="abtn" onclick="copyScan()" style="flex:1;">📋 Copy</button>
+            <button class="abtn" onclick="openScan()" style="flex:1;">🔗 Open</button>
+            <button class="abtn" onclick="scanToQR()" style="flex:1;">⚡ Make QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ HISTORY ═══════════ -->
+  <div id="tab-history" class="tab-panel">
+    <div class="card">
+      <div class="hist-hdr">
+        <input type="text" placeholder="Search history..." oninput="filterHist(this.value)">
+        <button class="abtn" onclick="exportHist()">📤 Export</button>
+        <button class="abtn" style="color:var(--accent2);border-color:var(--accent2);" onclick="clearHist()">🗑</button>
+      </div>
+      <div class="hist-grid" id="histGrid"></div>
+      <div class="hempty" id="histEmpty" style="display:none;">
+        <div style="font-size:42px;margin-bottom:10px;">📭</div>
+        <div>No QR codes generated yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TEMPLATES ═══════════ -->
+  <div id="tab-templates" class="tab-panel">
+    <div class="card">
+      <div class="card-label">Quick Templates</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:18px;">Select a template, fill in the details, and generate instantly.</p>
+      <div class="tmpl-grid" id="tmplGrid"></div>
+      <div id="tmplArea">
+        <div class="card-label" style="margin-bottom:12px;" id="tmplTitle"></div>
+        <div id="tmplFields"></div>
+        <button class="gen-btn" style="margin-top:14px;width:100%;" onclick="genFromTmpl()">Generate QR Code ⚡</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+// ──────────── STATE ────────────
+let curType = 'url', curStyle = 'square', curEC = 'M';
+let logoImg = null, scanStream = null, scanTimer = null;
+let generated = false, curTmpl = null;
+
+// ──────────── INIT ────────────
+window.addEventListener('load', () => {
+  if (localStorage.getItem('qrTheme') === 'light') document.body.classList.add('light');
+  refreshCount();
+  buildTemplates();
+  loadHist();
+
+  // Live regeneration on color change
+  ['fgC','bgC','gradC2'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => { if (generated) generateQR(); });
+  });
+  document.getElementById('szSlider').addEventListener('change', () => { if (generated) generateQR(); });
+  document.getElementById('gradOn').addEventListener('change', () => { if (generated) generateQR(); });
+});
+
+// ──────────── THEME ────────────
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('qrTheme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+
+// ──────────── TABS ────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tab === 'history') loadHist();
+}
+
+// ──────────── TYPE ────────────
+function setType(type, btn) {
+  curType = type;
+  document.querySelectorAll('.type-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tform').forEach(f => f.classList.remove('active'));
+  document.getElementById('form-' + type).classList.add('active');
+}
+
+// ──────────── STYLE ────────────
+function setStyle(el) {
+  document.querySelectorAll('.sopt').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  curStyle = el.dataset.style;
+  if (generated) generateQR();
+}
+
+// ──────────── EC ────────────
+function setEC(el) {
+  document.querySelectorAll('.ecopt').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  curEC = el.dataset.ec;
+  if (generated) generateQR();
+}
+
+// ──────────── GET TEXT ────────────
+function getQRText() {
+  switch (curType) {
+    case 'url':   return document.getElementById('urlInput').value.trim();
+    case 'text':  return document.getElementById('textInput').value.trim();
+    case 'wifi': {
+      const s = document.getElementById('wSSID').value;
+      const p = document.getElementById('wPass').value;
+      const e = document.getElementById('wEnc').value;
+      return `WIFI:T:${e};S:${s};P:${p};;`;
+    }
+    case 'vcard': {
+      const n=document.getElementById('vcName').value, ph=document.getElementById('vcPhone').value,
+            em=document.getElementById('vcEmail').value, org=document.getElementById('vcOrg').value,
+            url=document.getElementById('vcUrl').value, a=document.getElementById('vcAddr').value;
+      return `BEGIN:VCARD\nVERSION:3.0\nFN:${n}\nTEL:${ph}\nEMAIL:${em}\nORG:${org}\nURL:${url}\nADR:;;${a};;;;\nEND:VCARD`;
+    }
+    case 'email': {
+      const to=document.getElementById('emTo').value,
+            sub=encodeURIComponent(document.getElementById('emSubj').value),
+            body=encodeURIComponent(document.getElementById('emBody').value);
+      return `mailto:${to}?subject=${sub}&body=${body}`;
+    }
+    case 'sms': {
+      const num=document.getElementById('smsNum').value,
+            msg=document.getElementById('smsMsg').value;
+      return `smsto:${num}:${msg}`;
+    }
+    case 'geo': {
+      const lat=document.getElementById('gLat').value, lng=document.getElementById('gLng').value,
+            lbl=document.getElementById('gLabel').value;
+      return `geo:${lat},${lng}${lbl?'?q='+encodeURIComponent(lbl):''}`;
+    }
+  }
+  return '';
+}
+
+// ──────────── GENERATE ────────────
+function generateQR(forceText) {
+  const text = forceText || getQRText();
+  if (!text) { toast('Please enter some data first', 'err'); return; }
+
+  const size = parseInt(document.getElementById('szSlider').value);
+  const fg   = document.getElementById('fgC').value;
+  const bg   = document.getElementById('bgC').value;
+  const grad = document.getElementById('gradOn').checked;
+  const g2   = document.getElementById('gradC2').value;
+
+  const canvas = document.getElementById('qrCanvas');
+  const ctx    = canvas.getContext('2d');
+
+  try {
+    // Build QR with qrcode-generator
+    const ecMap = { L:0, M:1, Q:2, H:3 };
+    const qr = qrcode(0, curEC);
+    qr.addData(text);
+    qr.make();
+
+    const cnt  = qr.getModuleCount();
+    const cell = size / cnt;
+    canvas.width = size; canvas.height = size;
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = fg;
+
+    for (let r = 0; r < cnt; r++) {
+      for (let c = 0; c < cnt; c++) {
+        if (!qr.isDark(r, c)) continue;
+        const x = c * cell, y = r * cell;
+        switch (curStyle) {
+          case 'rounded':
+            rrect(ctx, x+.5, y+.5, cell-1, cell-1, cell*.32);
+            break;
+          case 'dots':
+            ctx.beginPath();
+            ctx.arc(x + cell/2, y + cell/2, cell * .42, 0, Math.PI*2);
+            ctx.fill();
+            break;
+          case 'classy': {
+            const finder = (r<7&&c<7)||(r<7&&c>=cnt-7)||(r>=cnt-7&&c<7);
+            if (finder) { ctx.fillRect(x, y, cell, cell); }
+            else {
+              ctx.beginPath();
+              ctx.arc(x + cell/2, y + cell/2, cell * .38, 0, Math.PI*2);
+              ctx.fill();
+            }
+            break;
+          }
+          default:
+            ctx.fillRect(x, y, cell, cell);
+        }
+      }
+    }
+
+    // Gradient overlay
+    if (grad) applyGradient(ctx, size, fg, g2);
+
+    // Logo
+    if (logoImg) drawLogo(ctx, size);
+
+    // Show
+    document.getElementById('qrPh').style.display = 'none';
+    canvas.style.display = 'block';
+    document.getElementById('actGrid').style.display = 'grid';
+    document.getElementById('qrMeta').style.display = 'block';
+    document.getElementById('qrMeta').textContent = `${text.length} chars · EC:${curEC} · ${size}px · ${curStyle}`;
+
+    generated = true;
+    saveHist(text, canvas.toDataURL());
+    refreshCount();
+    toast('QR generated! ✓', 'ok');
+  } catch(e) {
+    toast('Error: ' + e.message, 'err');
+  }
+}
+
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath(); ctx.fill();
+}
+
+// ──────────── GRADIENT ────────────
+function applyGradient(ctx, size, c1, c2) {
+  const g = ctx.createLinearGradient(0, 0, size, size);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = g; ctx.fillRect(0, 0, size, size);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+// ──────────── LOGO ────────────
+function handleLogo(input) {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    logoImg = new Image();
+    logoImg.onload = () => {
+      document.getElementById('logoLbl').textContent = '✅ ' + f.name;
+      if (generated) generateQR();
+    };
+    logoImg.src = e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function clearLogo() {
+  logoImg = null;
+  document.getElementById('logoFile').value = '';
+  document.getElementById('logoLbl').textContent = '📁 Click or drag to upload logo';
+  if (generated) generateQR();
+}
+
+function drawLogo(ctx, size) {
+  const ls = size * 0.21;
+  const cx = size/2, cy = size/2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, ls/2 + 7, 0, Math.PI*2);
+  ctx.fillStyle = 'white'; ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, ls/2, 0, Math.PI*2);
+  ctx.clip();
+  ctx.drawImage(logoImg, cx-ls/2, cy-ls/2, ls, ls);
+  ctx.restore();
+}
+
+// ──────────── DOWNLOAD ────────────
+function dlPNG() {
+  const c = document.getElementById('qrCanvas');
+  const a = document.createElement('a');
+  a.download = 'QR_Jisan_' + Date.now() + '.png';
+  a.href = c.toDataURL(); a.click();
+  toast('PNG downloaded!', 'ok');
+}
+
+async function dlSVG() {
+  const t = getQRText(); if (!t) return;
+  try {
+    const qr = qrcode(0, curEC);
+    qr.addData(t); qr.make();
+    const cnt  = qr.getModuleCount();
+    const cell = 10;
+    const sz   = cnt * cell;
+    const fg   = document.getElementById('fgC').value;
+    const bg   = document.getElementById('bgC').value;
+    let rects  = '';
+    for (let r = 0; r < cnt; r++)
+      for (let c = 0; c < cnt; c++)
+        if (qr.isDark(r, c))
+          rects += `<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}"/>`;
+    const svg  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sz} ${sz}"><rect width="${sz}" height="${sz}" fill="${bg}"/><g fill="${fg}">${rects}</g></svg>`;
+    const blob = new Blob([svg], { type: 'image/svg+xml' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.download = 'QR_Jisan_' + Date.now() + '.svg';
+    a.href = url; a.click();
+    URL.revokeObjectURL(url);
+    toast('SVG downloaded!', 'ok');
+  } catch(e) { toast('SVG export failed', 'err'); }
+}
+
+async function copyImg() {
+  const c = document.getElementById('qrCanvas');
+  try {
+    c.toBlob(async b => {
+      await navigator.clipboard.write([new ClipboardItem({'image/png': b})]);
+      toast('Copied to clipboard!', 'ok');
+    });
+  } catch(e) { toast('Copy not supported here', 'err'); }
+}
+
+async function shareQR() {
+  const c = document.getElementById('qrCanvas');
+  c.toBlob(async b => {
+    const f = new File([b], 'qr.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({files:[f]})) {
+      try { await navigator.share({ title:'QR Code by Jisan', files:[f] }); }
+      catch(e) {}
+    } else { toast('Share not supported on this device', 'err'); }
+  });
+}
+
+// ──────────── HISTORY ────────────
+function saveHist(text, dataUrl) {
+  let h = JSON.parse(localStorage.getItem('jisanQRPro') || '[]');
+  h.unshift({ text, dataUrl, type: curType, ts: Date.now() });
+  if (h.length > 60) h = h.slice(0,60);
+  localStorage.setItem('jisanQRPro', JSON.stringify(h));
+  const n = (parseInt(localStorage.getItem('jisanQRCount')||'0')) + 1;
+  localStorage.setItem('jisanQRCount', n);
+}
+
+function refreshCount() {
+  document.getElementById('totalCount').textContent = localStorage.getItem('jisanQRCount') || '0';
+}
+
+function loadHist() {
+  const grid  = document.getElementById('histGrid');
+  const empty = document.getElementById('histEmpty');
+  const h     = JSON.parse(localStorage.getItem('jisanQRPro') || '[]');
+  if (!h.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = h.map((item, i) => `
+    <div class="hcard" onclick="loadHistItem(${i})">
+      <img src="${item.dataUrl}" alt="QR" loading="lazy">
+      <div class="htxt">${esc(item.text)}</div>
+      <div class="htime">${ago(item.ts)} · ${item.type}</div>
+      <button class="hdel" onclick="delHist(event,${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function filterHist(q) {
+  const h = JSON.parse(localStorage.getItem('jisanQRPro') || '[]');
+  const f = h.filter(x => x.text.toLowerCase().includes(q.toLowerCase()));
+  const grid = document.getElementById('histGrid');
+  if (!f.length) { grid.innerHTML='<div style="color:var(--muted);font-size:12px;padding:20px;">No results.</div>'; return; }
+  grid.innerHTML = f.map(item => `
+    <div class="hcard" onclick="loadDirectItem('${esc(item.text)}','${item.type}')">
+      <img src="${item.dataUrl}" alt="QR" loading="lazy">
+      <div class="htxt">${esc(item.text)}</div>
+      <div class="htime">${ago(item.ts)} · ${item.type}</div>
+    </div>
+  `).join('');
+}
+
+function loadHistItem(i) {
+  const h = JSON.parse(localStorage.getItem('jisanQRPro') || '[]');
+  const item = h[i];
+  switchTab('create', document.querySelector('.tab-btn'));
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+  if (item.type === 'url') document.getElementById('urlInput').value = item.text;
+  else if (item.type === 'text') document.getElementById('textInput').value = item.text;
+  const chip = document.querySelector(`[data-type="${item.type}"]`);
+  if (chip) setType(item.type, chip);
+  generateQR(item.text);
+}
+
+function loadDirectItem(text, type) {
+  switchTab('create', document.querySelector('.tab-btn'));
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+  const chip = document.querySelector(`[data-type="${type}"]`);
+  if (chip) setType(type, chip);
+  if (type === 'url') document.getElementById('urlInput').value = text;
+  else if (type === 'text') document.getElementById('textInput').value = text;
+  generateQR(text);
+}
+
+function delHist(e, i) {
+  e.stopPropagation();
+  let h = JSON.parse(localStorage.getItem('jisanQRPro') || '[]');
+  h.splice(i, 1);
+  localStorage.setItem('jisanQRPro', JSON.stringify(h));
+  loadHist();
+}
+
+function clearHist() {
+  if (!confirm('Clear all QR history?')) return;
+  localStorage.removeItem('jisanQRPro');
+  loadHist();
+  toast('History cleared', 'ok');
+}
+
+function exportHist() {
+  const h = JSON.parse(localStorage.getItem('jisanQRPro') || '[]');
+  if (!h.length) { toast('No history yet', 'err'); return; }
+  const data = h.map(({text,type,ts}) => ({text,type,date:new Date(ts).toISOString()}));
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jisan_qr_history.json'; a.click();
+  toast('Exported!', 'ok');
+}
+
+// ──────────── SCANNER ────────────
+async function startScan() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    scanStream = stream;
+    const vid = document.getElementById('scanVideo');
+    vid.srcObject = stream;
+    document.getElementById('vidBox').style.display = 'block';
+    await vid.play();
+    scanTimer = setInterval(() => {
+      const sc  = document.getElementById('scanCanvas');
+      const ctx = sc.getContext('2d');
+      sc.width = vid.videoWidth; sc.height = vid.videoHeight;
+      ctx.drawImage(vid, 0, 0);
+      const img = ctx.getImageData(0, 0, sc.width, sc.height);
+      const qr  = jsQR(img.data, img.width, img.height);
+      if (qr) showScanRes(qr.data);
+    }, 180);
+  } catch(e) { toast('Camera access denied', 'err'); }
+}
+
+function stopScan() {
+  if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+  if (scanTimer)  { clearInterval(scanTimer); scanTimer = null; }
+  document.getElementById('vidBox').style.display = 'none';
+}
+
+function showScanRes(text) {
+  stopScan();
+  document.getElementById('scanTxt').textContent = text;
+  const el = document.getElementById('scanRes');
+  el.style.display = 'block'; el.classList.add('ok');
+  toast('QR decoded!', 'ok');
+}
+
+function copyScan() {
+  navigator.clipboard.writeText(document.getElementById('scanTxt').textContent)
+    .then(() => toast('Copied!', 'ok'));
+}
+
+function openScan() {
+  const t = document.getElementById('scanTxt').textContent;
+  if (t.startsWith('http')) window.open(t, '_blank');
+  else toast('Not a URL', 'err');
+}
+
+function scanToQR() {
+  const t = document.getElementById('scanTxt').textContent;
+  switchTab('create', document.querySelector('.tab-btn'));
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+  document.getElementById('urlInput').value = t;
+  setType('url', document.querySelector('[data-type="url"]'));
+  generateQR(t);
+}
+
+// ──────────── TEMPLATES ────────────
+const TMPLS = [
+  { key:'github',    icon:'🐙', name:'GitHub',    fields:[{id:'usr',lbl:'Username',ph:'your-username'}],              build:d=>`https://github.com/${d.usr}`},
+  { key:'linkedin',  icon:'💼', name:'LinkedIn',  fields:[{id:'usr',lbl:'Username',ph:'yourname'}],                  build:d=>`https://linkedin.com/in/${d.usr}`},
+  { key:'youtube',   icon:'▶️', name:'YouTube',   fields:[{id:'url',lbl:'Channel URL',ph:'https://youtube.com/@ch'}],build:d=>d.url},
+  { key:'instagram', icon:'📸', name:'Instagram', fields:[{id:'usr',lbl:'Username',ph:'yourhandle'}],                build:d=>`https://instagram.com/${d.usr}`},
+  { key:'twitter',   icon:'🐦', name:'X/Twitter', fields:[{id:'usr',lbl:'Handle',ph:'yourhandle'}],                  build:d=>`https://x.com/${d.usr}`},
+  { key:'whatsapp',  icon:'💬', name:'WhatsApp',  fields:[{id:'num',lbl:'Phone',ph:'+880XXXXXXXXX'},{id:'msg',lbl:'Message (opt)',ph:'Hello!'}], build:d=>`https://wa.me/${d.num.replace(/\D/g,'')}${d.msg?'?text='+encodeURIComponent(d.msg):''}`},
+  { key:'paypal',    icon:'💰', name:'PayPal.me', fields:[{id:'usr',lbl:'Username',ph:'username'}],                  build:d=>`https://paypal.me/${d.usr}`},
+  { key:'maps',      icon:'🗺️', name:'Google Maps',fields:[{id:'q',lbl:'Place',ph:'Dhaka, Bangladesh'}],            build:d=>`https://maps.google.com/?q=${encodeURIComponent(d.q)}`},
+  { key:'meet',      icon:'🎥', name:'G. Meet',   fields:[{id:'url',lbl:'Meet URL',ph:'https://meet.google.com/…'}],build:d=>d.url},
+  { key:'portfolio', icon:'🌐', name:'Portfolio', fields:[{id:'url',lbl:'URL',ph:'https://yoursite.com'}],           build:d=>d.url},
+  { key:'resume',    icon:'📄', name:'Resume',    fields:[{id:'url',lbl:'Drive URL',ph:'https://drive.google.com/…'}],build:d=>d.url},
+  { key:'custom',    icon:'✏️', name:'Custom',    fields:[{id:'txt',lbl:'Content',ph:'Any text or URL…'}],          build:d=>d.txt},
+];
+
+function buildTemplates() {
+  document.getElementById('tmplGrid').innerHTML = TMPLS.map(t => `
+    <div class="tcard" data-key="${t.key}" onclick="pickTmpl('${t.key}',this)">
+      <div class="ticon">${t.icon}</div>
+      <div class="tname">${t.name}</div>
+    </div>
+  `).join('');
+  document.getElementById('tmplArea').style.display = 'none';
+}
+
+function pickTmpl(key, el) {
+  curTmpl = TMPLS.find(t => t.key === key);
+  document.querySelectorAll('.tcard').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tmplTitle').textContent = curTmpl.name + ' Template';
+  document.getElementById('tmplFields').innerHTML = curTmpl.fields.map(f => `
+    <div>
+      <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">${f.lbl}</label>
+      <input type="text" id="tf_${f.id}" placeholder="${f.ph}">
+    </div>
+  `).join('');
+  document.getElementById('tmplArea').style.display = 'block';
+}
+
+function genFromTmpl() {
+  if (!curTmpl) return;
+  const data = {};
+  curTmpl.fields.forEach(f => { data[f.id] = (document.getElementById('tf_' + f.id)||{}).value?.trim() || ''; });
+  const text = curTmpl.build(data);
+  if (!text || text.endsWith('/')) { toast('Please fill in the fields', 'err'); return; }
+  switchTab('create', document.querySelector('.tab-btn'));
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+  curType = 'url';
+  document.getElementById('urlInput').value = text;
+  setType('url', document.querySelector('[data-type="url"]'));
+  generateQR(text);
+}
+
+// ──────────── HELPERS ────────────
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast show ${type}`;
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function ago(ts) {
+  const d = Date.now() - ts;
+  if (d < 60000) return 'just now';
+  if (d < 3600000) return Math.floor(d/60000) + 'm ago';
+  if (d < 86400000) return Math.floor(d/3600000) + 'h ago';
+  return Math.floor(d/86400000) + 'd ago';
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
