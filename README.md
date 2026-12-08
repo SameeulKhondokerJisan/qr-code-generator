@@ -2,7 +2,7 @@
 
 A single-page web app that creates and scans QR codes in the browser. Everything runs client-side; nothing is sent to a server.
 
-**Live demo:** [sameeulkhondokerjisan.github.io/qr-code-generator](https://sameeulkhondokerjisan.github.io/qr-code-generator/)
+Live demo: [sameeulkhondokerjisan.github.io/qr-code-generator](https://sameeulkhondokerjisan.github.io/qr-code-generator/)
 
 ## Features
 
