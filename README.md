@@ -2,7 +2,7 @@
 
 A single-page web app that creates and scans QR codes in the browser. Everything runs client-side; nothing is sent to a server.
 
-**Live demo:** [sameeulkhondokerjisan.github.io/qr-code-generator](https://sameeulkhondokerjisan.github.io/qr-code-generator/)
+Live demo: [sameeulkhondokerjisan.github.io/qr-code-generator](https://sameeulkhondokerjisan.github.io/qr-code-generator/)
 
 ## Features
 
@@ -17,10 +17,10 @@ A single-page web app that creates and scans QR codes in the browser. Everything
 ## Technologies
 
 - HTML, CSS and JavaScript in one file (`qr.html`)
-- [qrcode-generator](https://www.npmjs.com/package/qrcode-generator) to draw codes and [jsQR](https://www.npmjs.com/package/jsqr) to read them, both loaded from jsDelivr
+- [qrcode-generator](https://www.npmjs.com/package/qrcode-generator) 1.4.4 (MIT) to draw codes and [jsQR](https://www.npmjs.com/package/jsqr) 1.4.0 (Apache-2.0) to read them. Both are copied into `vendor/` from their npm packages, with their licence notices, so the page loads no scripts from a CDN.
 - Browser LocalStorage and the camera (getUserMedia) API
 
-## Run Locally
+## Run locally
 
 Open `qr.html` in a browser. The camera scanner needs the page to be served over HTTPS or from `localhost`, for example:
 

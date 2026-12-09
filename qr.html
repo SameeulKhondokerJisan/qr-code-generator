@@ -453,8 +453,8 @@ input:checked+.tslider::before{transform:translateX(19px);}
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="vendor/qrcode-generator-1.4.4/qrcode.js"></script>
+<script src="vendor/jsqr-1.4.0/jsQR.js"></script>
 <script>
 // ──────────── STATE ────────────
 let curType = 'url', curStyle = 'square', curEC = 'M';
@@ -776,11 +776,11 @@ function loadHist() {
 
 function filterHist(q) {
   const h = JSON.parse(localStorage.getItem('jisanQRPro') || '[]');
-  const f = h.filter(x => x.text.toLowerCase().includes(q.toLowerCase()));
+  const f = h.map((item, i) => ({ item, i })).filter(x => x.item.text.toLowerCase().includes(q.toLowerCase()));
   const grid = document.getElementById('histGrid');
   if (!f.length) { grid.innerHTML='<div style="color:var(--muted);font-size:12px;padding:20px;">No results.</div>'; return; }
-  grid.innerHTML = f.map(item => `
-    <div class="hcard" onclick="loadDirectItem('${esc(item.text)}','${item.type}')">
+  grid.innerHTML = f.map(({ item, i }) => `
+    <div class="hcard" onclick="loadHistItem(${i})">
       <img src="${item.dataUrl}" alt="QR" loading="lazy">
       <div class="htxt">${esc(item.text)}</div>
       <div class="htime">${ago(item.ts)} · ${item.type}</div>
@@ -800,15 +800,6 @@ function loadHistItem(i) {
   generateQR(item.text);
 }
 
-function loadDirectItem(text, type) {
-  switchTab('create', document.querySelector('.tab-btn'));
-  document.querySelectorAll('.tab-btn')[0].classList.add('active');
-  const chip = document.querySelector(`[data-type="${type}"]`);
-  if (chip) setType(type, chip);
-  if (type === 'url') document.getElementById('urlInput').value = text;
-  else if (type === 'text') document.getElementById('textInput').value = text;
-  generateQR(text);
-}
 
 function delHist(e, i) {
   e.stopPropagation();
